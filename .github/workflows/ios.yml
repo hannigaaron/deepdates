@@ -1,0 +1,50 @@
+name: iPhone-Build
+
+# Baut das Xcode-Projekt auf einem Mac und startet die App im Simulator.
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:testapp && npx cap sync ios
+      - name: Neuestes Xcode wählen
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Bauen
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning: .*App/|BUILD|Resolved" 
+      - name: Im Simulator starten
+        run: |
+          UDID=$(xcrun simctl list devices available -j | node -e '
+            const d = JSON.parse(require("fs").readFileSync(0)).devices;
+            const phones = Object.entries(d).filter(([os]) => os.includes("iOS")).flatMap(([, l]) => l).filter((x) => x.name.startsWith("iPhone"));
+            console.log(phones.at(-1).udid)')
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" de.deepdates.app
+          sleep 15
+          xcrun simctl spawn "$UDID" launchctl list | grep de.deepdates.app
+          xcrun simctl io "$UDID" screenshot start.png
+      - uses: actions/upload-artifact@v5
+        with:
+          name: screenshot
+          path: start.png

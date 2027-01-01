@@ -1,21 +1,51 @@
 # Deep Dates
 
-<img src="assets/icon-only.png" width="120" alt="Logo: zwei Karten mit einer Gedankenblase und einem pinken Herz">
+<img src="assets/icon-only.png" width="120" alt="Logo: zwei Karten mit einer Gedankenblase und einem kleinen pinken Herz">
 
-Kartenspiel mit 150 Deep Talk Fragen für Dates, Paare und Partys. 50 Fragen sind gratis, 100 weitere kosten einmalig 4,99 €.
+Kartenspiel mit 275 Deep Talk Fragen für Dates, Paare und Partys. 75 Fragen sind gratis, 200 weitere kosten einmalig 4,99 €.
+
+## Auf dein iPhone
+
+Du brauchst einen Mac mit Xcode 27 oder neuer, [Node 24](https://nodejs.org) und ein iPhone ab iOS 16.
+
+```
+git clone https://github.com/hannigaaron/deepdates.git
+cd deepdates
+npm install
+npm run iphone
+```
+
+Der letzte Befehl baut die Testversion und öffnet Xcode. Dort einmalig:
+
+1. Links oben auf `App` klicken, dann `Signing & Capabilities`.
+2. Bei `Team` deine Apple-ID auswählen (`Add an Account`, falls sie fehlt).
+3. Meldet Xcode, dass die App-ID vergeben ist, trage bei `Bundle Identifier` eine eigene ein.
+4. iPhone per Kabel verbinden, oben als Ziel auswählen und auf den Play-Knopf drücken.
+5. Auf dem iPhone den Entwicklermodus einschalten (Einstellungen, Datenschutz & Sicherheit) und dir selbst vertrauen (Einstellungen, Allgemein, VPN & Geräteverwaltung).
+
+Nach Änderungen am Code reicht `npm run iphone` und der Play-Knopf.
+
+## An Freunde schicken
+
+**iPhone:** Das geht über TestFlight und braucht das bezahlte Apple Developer Program.
+
+1. In [App Store Connect](https://appstoreconnect.apple.com) eine neue App mit deiner Bundle-ID anlegen.
+2. In Xcode als Ziel `Any iOS Device` wählen, dann `Product`, `Archive`, `Distribute App`, `TestFlight`.
+3. In App Store Connect unter `TestFlight` eine externe Gruppe anlegen, den Build hinzufügen und den öffentlichen Link einschalten. Apple prüft den ersten Build, danach kannst du den Link verschicken.
+4. Vor jedem weiteren Upload in Xcode unter `General` die Zahl bei `Build` erhöhen.
+
+**Android:** Die Datei `app-debug.apk` direkt verschicken. So baust du sie neu: `npm run android`, dann in Android Studio `Build`, `Build APK`.
+
+In der Testversion wird der Kauf simuliert, es fließt kein Geld.
 
 ## Entwickeln
 
 ```
-npm install
-npm run dev        # Browser, Kauf wird simuliert
-npm test           # Fragen und Spiellogik prüfen
-npm run sync       # Store-Build in die Projekte ios/ und android/ kopieren
+npm run dev            # Browser, Kauf wird simuliert
+npm test               # Fragen, Spiellogik und Kaufabläufe prüfen
+npm run build:preview  # einzelne HTML-Datei zum Zeigen
+npm run store          # Store-Version mit echtem Kauf in ios/ und android/ kopieren
 ```
-
-`npm run sync` braucht Node 24. iOS öffnest du mit `npx cap open ios` (Mac mit Xcode), Android mit `npx cap open android`.
-
-`npm run build:preview` baut eine einzelne HTML-Datei zum Zeigen. Dort wird der Kauf simuliert. Der Store-Build enthält diese Simulation nicht.
 
 ## Wo liegt was
 
@@ -36,4 +66,5 @@ npm run sync       # Store-Build in die Projekte ios/ und android/ kopieren
 4. In RevenueCat beide Apps anlegen, das Entitlement `alle_decks` erstellen und das Produkt als Paket `Lifetime` in das aktuelle Offering legen.
 5. `.env.example` nach `.env` kopieren und die zwei öffentlichen Schlüssel sowie die Links zu Datenschutz und Impressum eintragen.
 6. Altersfreigabe in beiden Stores ehrlich ausfüllen. Zwei Decks enthalten Fragen zu Sex.
-7. Kauf und Wiederherstellen mit Testkonten auf echten Geräten prüfen.
+7. `npm run store` ausführen. Nur diese Version hochladen, in der Testversion ist alles kostenlos freischaltbar.
+8. Kauf und Wiederherstellen mit Testkonten auf echten Geräten prüfen.

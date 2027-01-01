@@ -1,11 +1,15 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-// `--mode preview` baut eine einzelne HTML-Datei, in der der Kauf simuliert wird.
-// Der normale Build ist für die App Stores und enthält diese Simulation nicht.
-export default defineConfig(({ mode }) => ({
-  base: './',
-  define: { __PREVIEW__: JSON.stringify(mode === 'preview') },
-  plugins: mode === 'preview' ? [viteSingleFile()] : [],
-  build: { outDir: mode === 'preview' ? 'dist-preview' : 'dist' },
-}));
+// preview: eine einzelne HTML-Datei zum Zeigen im Browser.
+// testapp: App für dein Handy und für Freunde.
+// In beiden wird der Kauf simuliert. Nur der normale Build gehört in die App Stores.
+export default defineConfig(({ mode }) => {
+  const preview = mode === 'preview';
+  return {
+    base: './',
+    define: { __PREVIEW__: JSON.stringify(preview || mode === 'testapp') },
+    plugins: preview ? [viteSingleFile()] : [],
+    build: { outDir: preview ? 'dist-preview' : 'dist' },
+  };
+});

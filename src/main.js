@@ -56,7 +56,7 @@ const toggleSaved = (id) =>
   save({ saved: state.saved.includes(id) ? state.saved.filter((x) => x !== id) : [...state.saved, id] });
 
 // Gleiche Form wie assets/icon.svg, mit Kontur für den weißen Hintergrund.
-const LOGO = '<svg viewBox="225 190 575 645" aria-hidden="true"><rect x="322" y="232" width="420" height="560" rx="78" fill="#ff4d94" transform="rotate(14 532 512)"/><g transform="rotate(-7 502 512)"><rect x="292" y="232" width="420" height="560" rx="78" fill="#fff" stroke="#0b0b0c" stroke-width="26"/><g fill="#0b0b0c"><rect x="328" y="428" width="348" height="142" rx="71"/><circle cx="414" cy="432" r="66"/><circle cx="514" cy="396" r="88"/><circle cx="604" cy="446" r="58"/><circle cx="432" cy="630" r="29"/><circle cx="378" cy="692" r="17"/></g><path d="M502 542c-24-13-72-48-72-92a39 39 0 0 1 72-21 39 39 0 0 1 72 21c0 44-48 79-72 92z" fill="#ff4d94"/></g></svg>';
+const LOGO = '<svg viewBox="225 190 575 645" aria-hidden="true"><rect x="322" y="232" width="420" height="560" rx="78" fill="#ff4d94" transform="rotate(14 532 512)"/><g transform="rotate(-7 502 512)"><rect x="292" y="232" width="420" height="560" rx="78" fill="#fff" stroke="#0b0b0c" stroke-width="26"/><g fill="#0b0b0c"><ellipse cx="502" cy="440" rx="138" ry="92"/><circle cx="376" cy="448" r="50"/><circle cx="412" cy="384" r="54"/><circle cx="498" cy="358" r="62"/><circle cx="584" cy="384" r="54"/><circle cx="628" cy="448" r="50"/><circle cx="582" cy="504" r="52"/><circle cx="500" cy="518" r="54"/><circle cx="420" cy="504" r="50"/><circle cx="414" cy="614" r="30"/><circle cx="364" cy="684" r="18"/></g><path d="M502 480c-13-7-38-25-38-49a20.5 20.5 0 0 1 38-11 20.5 20.5 0 0 1 38 11c0 24-25 42-38 49z" fill="#ff4d94"/></g></svg>';
 const brand = `<span class="brand">${LOGO}Deep Dates</span>`;
 const resumeButton = () => {
   const s = state.session;
@@ -165,7 +165,7 @@ function home() {
     </section>` : ''}
     ${isUnlocked() ? '' : `
     <section class="offer">
-      <div><h2>${PAID_COUNT} weitere Fragen</h2><p>Fünf Decks, einmal zahlen, kein Abo.</p></div>
+      <div><h2>${PAID_COUNT} weitere Fragen</h2><p>${DECKS.filter((d) => !d.free).length} Decks, einmal zahlen, kein Abo.</p></div>
       <button class="cta" data-do="paywall">Freischalten für ${esc(price())}</button>
     </section>`}`;
 }
@@ -317,7 +317,7 @@ async function paywall(deck) {
     <div class="card black sample"><small>${sample.deck.title}</small><strong class="m">${sample.q}</strong></div>
     <ul class="list">${paid.map((d) => `<li><b>${d.title}${d.adult ? ' <em>18+</em>' : ''}</b><span>${d.cards.length} Fragen</span></li>`).join('')}</ul>
     <button class="cta" data-do="buy">Einmalig ${esc(price())} zahlen</button>
-    <p class="fine">Kein Abo. ${PAID_COUNT} Fragen dauerhaft.${__PREVIEW__ ? ' <b>Vorschau: Es wird kein Geld abgebucht.</b>' : ''}</p>
+    <p class="fine">Kein Abo. ${PAID_COUNT} Fragen dauerhaft.${__PREVIEW__ ? ' <b>Testversion: Es wird kein Geld abgebucht.</b>' : ''}</p>
     <button class="ghost" data-do="restore">Kauf wiederherstellen</button>`);
   const before = price();
   draw();
@@ -347,7 +347,7 @@ function menu() {
     ${canRemind ? `<label class="check"><input type="checkbox" id="remind" ${state.reminder ? 'checked' : ''}> Frage des Tages um 19 Uhr</label>` : ''}
     <button class="ghost" data-do="reset-seen">Gespielte Fragen zurücksetzen</button>
     <button class="ghost" data-do="restore">Kauf wiederherstellen</button>
-    ${__PREVIEW__ && isUnlocked() ? '<button class="ghost" data-do="relock">Vorschau: Decks wieder sperren</button>' : ''}
+    ${__PREVIEW__ && isUnlocked() ? '<button class="ghost" data-do="relock">Testversion: Decks wieder sperren</button>' : ''}
     ${PRIVACY || IMPRINT ? `<p class="links">${PRIVACY ? `<a href="${esc(PRIVACY)}" target="_blank" rel="noopener">Datenschutz</a>` : ''}${IMPRINT ? `<a href="${esc(IMPRINT)}" target="_blank" rel="noopener">Impressum</a>` : ''}</p>` : ''}
     <p class="fine">Namen und gemerkte Fragen bleiben auf diesem Gerät.</p>`);
 }

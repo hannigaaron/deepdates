@@ -7,13 +7,13 @@ export const MAX_PLAYERS = 12;
 // decks: passende Decks in Anzeigereihenfolge. mix: Decks, aus denen der Bunte Mix zieht.
 export const OCCASIONS = {
   date: { title: 'Date', home: 'Euer Date', text: 'Nur ihr zwei.', min: 2, max: 2,
-    decks: ['warm', 'du', 'liebe', 'haut', 'nacht'], mix: ['warm', 'du', 'echt', 'liebe'] },
+    decks: ['warm', 'du', 'wenn', 'liebe', 'haut', 'nacht'], mix: ['warm', 'du', 'echt', 'wenn', 'liebe'] },
   talk: { title: 'Deep Talk', home: 'Euer Deep Talk', text: 'Ehrlich reden, ab zwei.', min: 2, max: MAX_PLAYERS,
-    decks: ['echt', 'du', 'wunde', 'liebe'], mix: ['warm', 'du', 'echt', 'liebe', 'wunde'] },
+    decks: ['echt', 'du', 'wenn', 'wunde', 'liebe', 'wir'], mix: ['warm', 'du', 'echt', 'wenn', 'liebe', 'wunde'] },
   gruppe: { title: 'Gruppe', home: 'Eure Runde', text: 'Freunde, ab drei.', min: 3, max: MAX_PLAYERS,
-    decks: ['warm', 'runde', 'echt', 'volle'], mix: ['warm', 'runde', 'echt', 'volle'] },
+    decks: ['warm', 'runde', 'echt', 'volle', 'wenn'], mix: ['warm', 'runde', 'echt', 'volle', 'wenn'] },
   party: { title: 'Party', home: 'Eure Party', text: 'Direkt und frech, ab drei.', min: 3, max: MAX_PLAYERS,
-    decks: ['runde', 'volle', 'nacht', 'haut'], mix: ['warm', 'runde', 'volle'] },
+    decks: ['runde', 'volle', 'wenn', 'nacht', 'haut'], mix: ['warm', 'runde', 'volle', 'wenn'] },
 };
 
 export const modeFor = (count) => (count > 2 ? 'g' : 'p');
