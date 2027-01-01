@@ -1,5 +1,7 @@
 # Deep Dates
 
+<img src="assets/icon-only.png" width="120" alt="Logo: zwei Karten mit einer Gedankenblase in Herzform">
+
 Kartenspiel mit 150 Deep Talk Fragen für Dates, Paare und Partys. 50 Fragen sind gratis, 100 weitere kosten einmalig 4,99 €.
 
 ## Entwickeln
@@ -20,7 +22,8 @@ npm run sync       # Store-Build in die Projekte ios/ und android/ kopieren
 | Datei | Inhalt |
 | --- | --- |
 | `src/questions.js` | Alle Decks und Fragen. Neue Fragen immer ans Ende eines Decks. |
-| `src/engine.js` | Mischen, Bunter Mix, Frage des Tages |
+| `src/engine.js` | Anlässe (Date, Deep Talk, Gruppe, Party), Mischen, Reihenfolge der Spieler, Frage des Tages |
+| `assets/icon.svg` | Logo und App-Icon |
 | `src/purchases.js` | Kauf und Wiederherstellen über RevenueCat |
 | `src/reminders.js` | Tägliche Erinnerung um 19 Uhr |
 | `src/style.css` | Farben und Schrift stehen ganz oben |

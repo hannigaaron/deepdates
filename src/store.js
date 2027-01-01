@@ -1,13 +1,15 @@
 // Alles bleibt auf dem Gerät. Kein Konto, kein Server.
 const KEY = 'deepdates';
 const defaults = {
-  mode: 'p', names: '', seen: [], saved: [], adult: false, reminder: false,
+  occasion: null, count: 2, players: [], seen: [], saved: [], adult: false, reminder: false,
   session: null, previewUnlocked: false,
 };
 
 function load() {
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(KEY)) };
+    const stored = { ...defaults, ...JSON.parse(localStorage.getItem(KEY)) };
+    // Spielstände aus der ersten Vorschau kannten noch keinen Anlass.
+    return stored.occasion ? stored : { ...stored, session: null };
   } catch {
     return { ...defaults };
   }
