@@ -1,0 +1,6 @@
+{
+  "appId": "de.deepdates.app",
+  "appName": "Deep Dates",
+  "webDir": "dist",
+  "backgroundColor": "#ffffff"
+}
