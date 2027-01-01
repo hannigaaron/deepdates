@@ -56,7 +56,7 @@ const toggleSaved = (id) =>
   save({ saved: state.saved.includes(id) ? state.saved.filter((x) => x !== id) : [...state.saved, id] });
 
 // Gleiche Form wie assets/icon.svg, mit Kontur für den weißen Hintergrund.
-const LOGO = '<svg viewBox="225 190 575 645" aria-hidden="true"><rect x="322" y="232" width="420" height="560" rx="78" fill="#ff4d94" transform="rotate(14 532 512)"/><g transform="rotate(-7 502 512)"><rect x="292" y="232" width="420" height="560" rx="78" fill="#fff" stroke="#0b0b0c" stroke-width="26"/><path d="M510 612C470 590 358 522 358 424a82 82 0 0 1 152-43 82 82 0 0 1 152 43c0 98-112 166-152 188z" fill="#0b0b0c"/><circle cx="432" cy="628" r="29" fill="#0b0b0c"/><circle cx="380" cy="690" r="17" fill="#0b0b0c"/><g fill="#ff4d94"><circle cx="440" cy="452" r="20"/><circle cx="510" cy="452" r="20"/><circle cx="580" cy="452" r="20"/></g></g></svg>';
+const LOGO = '<svg viewBox="225 190 575 645" aria-hidden="true"><rect x="322" y="232" width="420" height="560" rx="78" fill="#ff4d94" transform="rotate(14 532 512)"/><g transform="rotate(-7 502 512)"><rect x="292" y="232" width="420" height="560" rx="78" fill="#fff" stroke="#0b0b0c" stroke-width="26"/><g fill="#0b0b0c"><rect x="328" y="428" width="348" height="142" rx="71"/><circle cx="414" cy="432" r="66"/><circle cx="514" cy="396" r="88"/><circle cx="604" cy="446" r="58"/><circle cx="432" cy="630" r="29"/><circle cx="378" cy="692" r="17"/></g><path d="M502 542c-24-13-72-48-72-92a39 39 0 0 1 72-21 39 39 0 0 1 72 21c0 44-48 79-72 92z" fill="#ff4d94"/></g></svg>';
 const brand = `<span class="brand">${LOGO}Deep Dates</span>`;
 const resumeButton = () => {
   const s = state.session;

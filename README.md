@@ -1,6 +1,6 @@
 # Deep Dates
 
-<img src="assets/icon-only.png" width="120" alt="Logo: zwei Karten mit einer Gedankenblase in Herzform">
+<img src="assets/icon-only.png" width="120" alt="Logo: zwei Karten mit einer Gedankenblase und einem pinken Herz">
 
 Kartenspiel mit 150 Deep Talk Fragen für Dates, Paare und Partys. 50 Fragen sind gratis, 100 weitere kosten einmalig 4,99 €.
 
