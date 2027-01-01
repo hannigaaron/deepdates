@@ -6,7 +6,7 @@ Kartenspiel mit 275 Deep Talk Fragen für Dates, Paare und Partys. 75 Fragen sin
 
 ## Auf dein iPhone
 
-Du brauchst einen Mac mit Xcode 27 oder neuer, [Node 24](https://nodejs.org) und ein iPhone ab iOS 16.
+Du brauchst einen Mac mit Xcode (getestet mit 26.6, Capacitor empfiehlt 27), [Node 24](https://nodejs.org) und ein iPhone ab iOS 16.
 
 ```
 git clone https://github.com/hannigaaron/deepdates.git
